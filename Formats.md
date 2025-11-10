@@ -32,7 +32,7 @@ Modifiers are randomly occurring when a game starts. The gametype may disable th
 
 ## Card Types
 Card Types control the properties of a type of card.
-- `id` | String. Identifier of the Card Type. Required and only one can exist.
+- `id` | String. Identifier of the card type. Required and only one can exist.
 - `multiple_of` | Integer. When the cycle counter is a multiple of the specified value that the card type will appear.
 - `attributes` | Compound. Holds data. Optional.
   - `multiple_selection` | Boolean. If multiple cards can be selected. The "Continue" button will appear if enabled. False by default. Optional.
@@ -47,3 +47,20 @@ Card Types control the properties of a type of card.
     - `remove_cards` Boolean, if rerolling should remove the current options from the pool. False by default.
 - `colour` | String. Uses SNBT colours. Required.
 - `name` | List / Compound. SNBT text. Required.
+- `metadata` | Compound. Holds data. Optional.
+
+## Cards
+- `id` | String. Identifier of the card. Required and only one can exist
+- `name` | String. Visual name of the card. Required.
+- `type` | String. Linked to Card Types. Optional.
+- `cost` | Double. Cyclathron cost required to select the card. Optional.
+- `reward` | Double. Cyclathron reward upon selecting the card. Optional
+- `body` | Compound. SNBT text. Required.
+- `action` | Compound. SNBT text. Required.
+- `on_select` | Compound. Optional.
+  - `functions` | Compound. Runs a specific function based on what happens. Optional.
+    - `type` | String. The type that will be triggered when a specific action linked to the type happens. Optional.
+    - `function` | String. Runs the specified `.mcfunction` file. Optional.
+  - `duration` | Integer. How many cycles until the card no longer is usable.
+  - `left` | Integer. How many times the card can be selected before running out.
+- `metadata` | Compound. Holds data. Optional.
