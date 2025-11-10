@@ -53,6 +53,7 @@ Card Types control the properties of a type of card.
 - `id` | String. Identifier of the card. Required and only one can exist
 - `name` | String. Visual name of the card. Required.
 - `type` | String. Linked to Card Types. Optional.
+- `exclusive` | List. Excludes all listed card IDs from the pool if selected. Optional.
 - `cost` | Double. Cyclathron cost required to select the card. Optional.
 - `reward` | Double. Cyclathron reward upon selecting the card. Optional
 - `body` | Compound. SNBT text. Required.
