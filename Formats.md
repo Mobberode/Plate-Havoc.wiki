@@ -30,4 +30,20 @@ Modifiers are randomly occurring when a game starts. The gametype may disable th
 - `function` | String. Runs the specified `.mcfunction` file. Required.
 - `metadata` | Compound. Holds data. Optional.
 
-##
+## Card Types
+Card Types control the properties of a type of card.
+- `id` | String. Identifier of the Card Type. Required and only one can exist.
+- `multiple_of` | Integer. When the cycle counter is a multiple of the specified value that the card type will appear.
+- `attributes` | Compound. Holds data. Optional.
+  - `multiple_selection` | Boolean. If multiple cards can be selected. The "Continue" button will appear if enabled. False by default. Optional.
+  - `player_scaling` | Boolean. If the Cyclathron cost of cards should be scaled by the player count. False by default. Optional.
+  - `rerollable` | Compound.
+    - `status` | Boolean, if the current type has the ability to reroll. Rerolling is disabled if there is no value.
+    - `cost` | Compound. Required else rerolling is disabled.
+      - `base` | Double, the base cost of Cyclathrons. Fallbacks to 15 if there is no base cost.
+      - `scale` | Boolean, if rerolling should double the reroll cost. False by default.
+      - `retain_cost` Boolean, if the cost value should be kept across multiple cycles. False by default.
+      - `current_price` Double, internal price (not meant to be set) Tracked for `retain_cost`
+    - `remove_cards` Boolean, if rerolling should remove the current options from the pool. False by default.
+- `colour` | String. Uses SNBT colours. Required.
+- `name` | List / Compound. SNBT text. Required.
