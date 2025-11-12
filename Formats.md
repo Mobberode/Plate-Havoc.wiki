@@ -50,6 +50,7 @@ Card Types control the properties of a type of card.
 - `metadata` | Compound. Holds data. Optional.
 
 ## Cards
+Cards are a part of Card Types that run different functions with different properties tied.
 - `id` | String. Identifier of the card. Required and only one can exist
 - `name` | String. Visual name of the card. Required.
 - `type` | String. Linked to Card Types. Optional.
