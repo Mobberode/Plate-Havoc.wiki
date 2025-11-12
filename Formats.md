@@ -1,5 +1,5 @@
 # Formats
-Plate Havoc has custom-made formats, used for various systems in the game. 
+Plate Havoc has custom-made formats, used for various systems in the game. It is preferred that these formats are added upon by using the `#plate_havoc:cache` function tag.
 
 ## Events
 Events are the core part of the game, running various different actions.
