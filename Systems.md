@@ -1,7 +1,7 @@
 # Systems
 These are the systems that Plate Havoc uses for gameplay.
 
-# Biome Handler
+## Biome Handler
   - `plate_havoc:custom biomes` | List, holds all biomes.
     - Example: `[{id:"plate_havoc:void",biome:"plate_havoc:void",priority:0}]`
   - Data:
