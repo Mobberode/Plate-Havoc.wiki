@@ -16,10 +16,10 @@ Gametypes can customize how the game is played.
 - `id` | String. Identifier of the gametype. Required and only one can exist.
 - `function` | String. Runs the specified `.mcfunction` file. Required.
 - `leaderboard` | Compound. Contains leaderboard data.
-  - `status` | Boolean. If leaderboard functionality should be enabled. False by default.
+   - `status` | Boolean. If leaderboard functionality should be enabled. False by default.
 - `players` | Compound. Depending on the player count should the gametype be able to get selected by the game.
-  - `single` | Boolean. Is gametype playable on singleplayer? False by default.
-  - `multi` | Boolean. Is gametype playable on multiplayer? False by default.
+   - `single` | Boolean. Is gametype playable on singleplayer? False by default.
+   - `multi` | Boolean. Is gametype playable on multiplayer? False by default.
 - `console_only` | Boolean. If the gametype can only run via the console. False by default.
 - `metadata` | Compound. Holds data. Optional.
 
@@ -39,12 +39,30 @@ Card Types control the properties of a type of card.
   - `player_scaling` | Boolean. If the Cyclathron cost of cards should be scaled by the player count. False by default. Optional.
   - `rerollable` | Compound.
     - `status` | Boolean, if the current type has the ability to reroll. Rerolling is disabled if there is no value.
-    - `cost` | Compound. Required else rerolling is disabled.
-      - `base` | Double, the base cost of Cyclathrons. Fallbacks to 15 if there is no base cost.
-      - `scale` | Boolean, if rerolling should double the reroll cost. False by default.
-      - `retain_cost` Boolean, if the cost value should be kept across multiple cycles. False by default.
-      - `current_price` Double, internal price (not meant to be set) Tracked for `retain_cost`
-    - `remove_cards` Boolean, if rerolling should remove the current options from the pool. False by default.
+     - `cost` | Compound. Required else rerolling is disabled.
+       - `base` | Double, the base cost of Cyclathrons. Fallbacks to 15 if there is no base cost.
+       - `scale` | Boolean, if rerolling should double the reroll cost. False by default.
+       - `retain_cost` Boolean, if the cost value should be kept across multiple cycles. False by default.
+       - `current_price` Double, internal price (not meant to be set) Tracked for `retain_cost`
+     - `remove_cards` Boolean, if rerolling should remove the current options from the pool. False by default.
+   - `slots` | Compound.
+     - `base` | Integer. Amount of card slots. Defaults to 3.
+     - `modifiable` | Boolean. Can the number of card slots be modified? Defaults to `true`
+   - `voting` | Compound
+      - `mode` | String. What system will be used. `votes` is the default if nothing is present.
+         - `mode:votes` | Standard voting requirements.
+         - `mode:timed` | Legacy system before voting changes. The card with the most votes gets selected. (Random if multiple cards have the highest votes.)
+      - `behaviour` | Compound.
+        - `behaviour.votes` | Compound.
+          - `requirement_percentage` | Integer. Ranges from 0% to 100% Defaults to 50%
+          - `rounding` | String. If voting requirement should be rounded up, down or not be rounded
+            - `rounding:up` | Rounds up the voting requirement.
+            - `rounding:down` | Rounds down the voting requirement.
+            - `rounding:nothing` | Does not round the voting requirement.
+          - `functions` | Compound. Contains functions that the mode can use.
+        - `behaviour.timed` | Compound.
+          - `time` | Integer. Amount of seconds that players will have to vote. Requires the mode to be `timed`
+          - `functions` | Compound. Contains functions that the mode can use.
 - `colour` | String. Uses SNBT colours. Required.
 - `name` | List / Compound. SNBT text. Required.
 - `metadata` | Compound. Holds data. Optional.
