@@ -75,8 +75,9 @@ Cards are a part of Card Types that run different functions with different prope
 - `exclusive` | List. Excludes all listed card IDs from the pool if selected. Optional.
 - `cost` | Double. Cyclathron cost required to select the card. Optional.
 - `reward` | Double. Cyclathron reward upon selecting the card. Optional
-- `body` | Compound. SNBT text. Required.
-- `action` | Compound. SNBT text. Required.
+- `text` | Compound. Contains the body and action data. Required.
+  - `body` | Compound. SNBT text. Required.
+  - `action` | Compound. SNBT text. Required.
 - `on_select` | Compound. Optional.
   - `functions` | Compound. Runs a specific function based on what happens. Optional.
     - `type` | String. The type that will be triggered when a specific action linked to the type happens. Optional.
