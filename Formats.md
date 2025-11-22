@@ -61,7 +61,7 @@ Card Types control the properties of a type of card.
             - `rounding:nothing` | Does not round the voting requirement.
           - `functions` | Compound. Contains functions that the mode can use.
         - `behaviour.timed` | Compound.
-          - `time` | Integer. Amount of seconds that players will have to vote. Requires the mode to be `timed`
+          - `time` | Integer. Number of seconds that players will have to vote. Requires the mode to be `timed`
           - `functions` | Compound. Contains functions that the mode can use.
 - `colour` | String. Uses SNBT colours. Required.
 - `name` | List / Compound. SNBT text. Required.
