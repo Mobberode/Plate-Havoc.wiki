@@ -73,6 +73,19 @@ Cards are a part of Card Types that run different functions with different prope
 - `name` | String. Visual name of the card. Required.
 - `type` | String. Linked to Card Types. Optional.
 - `exclusive` | List. Excludes all listed card IDs from the pool if selected. Optional.
+- `requirement` | List. Contains compound data that can contain the following:
+  - `type` | String. Common across all types. Required.
+    - `type:cycle`
+      - `cycle` | Integer.
+    - `type:card`
+      - `needed` | List. Contains all ids and counts.
+        - `id` | String. Points to a card.
+        - `count` | Integer. Level of specified card.
+    - `type:intensity`
+      - `intensity` | Double. Value that the current intensity has to pass.
+      - `event` | String. Points to an event. If present, will override `intensity`
+    - `type:custom`
+      - `function` | String. Points to a function.
 - `cost` | Double. Cyclathron cost required to select the card. Optional.
 - `reward` | Double. Cyclathron reward upon selecting the card. Optional
 - `text` | Compound. Contains the body and action data. Required.
