@@ -73,12 +73,12 @@ Cards are a part of Card Types that run different functions with different prope
 - `name` | String. Visual name of the card. Required.
 - `type` | String. Linked to Card Types. Optional.
 - `exclusive` | List. Excludes all listed card IDs from the pool if selected. Optional.
-- `requirement` | List. Contains compound data that can contain the following:
+- `requirement` | List/Compound. Contains data that can contain the following:
   - `type` | String. Common across all types. Required.
     - `type:cycle`
       - `cycle` | Integer.
     - `type:card`
-      - `needed` | List. Contains all ids and counts.
+      - `needed` | List/Compound. Contains ids and counts.
         - `id` | String. Points to a card.
         - `count` | Integer. Level of specified card.
     - `type:intensity`
