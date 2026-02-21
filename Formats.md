@@ -6,7 +6,8 @@ Events are the core part of the game, running various different actions.
 - `id` | String. Identifier of the event. Required and only one can exist.
 - `data` | Compound. Contains important data that the game will use. Required.
   - `<type_specific>` | String. Type specific data used when a specific gametype is being played. Use `global` as the type name to make the data universal across gametypes.
-    - `intensity` | Double. Minimum intensity required for the event to happen. Optional.
+    - `intensity` | Double. Intensity value required for the event to be able to happen. Optional.
+    - `max_intensity` | Double. Intensity value that the event will no longer happen when reached. Optional.
     - `function` | String. Runs the specified `.mcfunction` file. Required.
 - `console_only` | Boolean. If the event can only run via the console. False by default.
 - `metadata` | Compound. Holds data. Optional.
