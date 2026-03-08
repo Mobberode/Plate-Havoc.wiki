@@ -6,8 +6,9 @@ Events are the core part of the game, running various different actions.
 - `id` | String. Identifier of the event. Required and only one can exist.
 - `data` | Compound. Contains important data that the game will use. Required.
   - `<type_specific>` | String. Type specific data used when a specific gametype is being played. Use `global` as the type name to make the data universal across gametypes.
-    - `intensity` | Double. Intensity value required for the event to be able to happen. Optional.
-    - `max_intensity` | Double. Intensity value that the event will no longer happen when reached. Optional.
+    - `intensity` | Compund. Contains `min` and `max`
+      - `min` | Double. Intensity value required for the event to be able to happen. Optional.
+      - `max` | Double. Intensity value that the event will no longer happen when reached. Optional.
     - `function` | String. Runs the specified `.mcfunction` file. Required.
 - `console_only` | Boolean. If the event can only run via the console. False by default.
 - `metadata` | Compound. Holds data. Optional.
@@ -18,9 +19,9 @@ Gametypes can customize how the game is played.
 - `function` | String. Runs the specified `.mcfunction` file. Required.
 - `leaderboard` | Compound. Contains leaderboard data.
    - `status` | Boolean. If leaderboard functionality should be enabled. False by default.
-- `players` | Compound. Depending on the player count should the gametype be able to get selected by the game.
-   - `single` | Boolean. Is gametype playable on singleplayer? False by default.
-   - `multi` | Boolean. Is gametype playable on multiplayer? False by default.
+- `players` | Compound. Contains `min` and `max`
+   - `min` | Integer. Minimum requirement. Optional.
+   - `max` | Integer. Maximum limit. Optional.
 - `console_only` | Boolean. If the gametype can only run via the console. False by default.
 - `metadata` | Compound. Holds data. Optional.
 
