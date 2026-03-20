@@ -43,7 +43,7 @@ Card Types control the properties of a type of card.
     - `status` | Boolean, if the current type has the ability to reroll. Rerolling is disabled if there is no value.
      - `cost` | Compound. Required else rerolling is disabled.
        - `base` | Double, the base cost of Cyclathrons. Fallbacks to 15 if there is no base cost.
-       - `scale` | Boolean, if rerolling should double the reroll cost. False by default.
+       - `scale` | Float, value to scale by.
        - `retain_cost` Boolean, if the cost value should be kept across multiple cycles. False by default.
        - `current_price` Double, internal price (not meant to be set) Tracked for `retain_cost`
      - `remove_cards` Boolean, if rerolling should remove the current options from the pool. False by default.
@@ -90,13 +90,12 @@ Cards are a part of Card Types that run different functions with different prope
       - `function` | String. Points to a function.
 - `cost` | Double. Cyclathron cost required to select the card. Optional.
 - `reward` | Double. Cyclathron reward upon selecting the card. Optional
-- `text` | Compound. Contains the body and action data. Required.
-  - `body` | Compound. SNBT text. Required.
-  - `action` | Compound. SNBT text. Required.
+- `description` | String/Compound. SNBT. Required.
 - `on_select` | Compound. Optional.
   - `functions` | Compound. Runs a specific function based on what happens. Optional.
     - `type` | String. The type that will be triggered when a specific action linked to the type happens. Optional.
     - `function` | String. Runs the specified `.mcfunction` file. Optional.
   - `duration` | Integer. How many cycles until the card no longer is usable.
   - `left` | Integer. How many times the card can be selected before running out.
+  - `max` | Integer. Max count till card becomes unavailable.
 - `metadata` | Compound. Holds data. Optional.
