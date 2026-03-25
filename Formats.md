@@ -56,7 +56,7 @@ Card Types control the properties of a type of card.
          - `mode:timed` | Legacy system before voting changes. The card with the most votes gets selected. (Random if multiple cards have the highest votes.)
       - `behaviour` | Compound.
         - `behaviour.votes` | Compound.
-          - `requirement_percentage` | Integer. Ranges from 0% to 100% Defaults to 50%
+          - `requirement_percentage` | Integer. Ranges from 0 to 100 Defaults to 50
           - `rounding` | String. If voting requirement should be rounded up, down or not be rounded
             - `rounding:up` | Rounds up the voting requirement.
             - `rounding:down` | Rounds down the voting requirement.
