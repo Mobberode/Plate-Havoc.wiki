@@ -99,3 +99,23 @@ Cards are a part of Card Types that run different functions with different prope
   - `left` | Integer. How many times the card can be selected before running out.
   - `max` | Integer. Max count till card becomes unavailable.
 - `metadata` | Compound. Holds data. Optional.
+
+## Extensions
+- Game Events:
+  - `plate_havoc:cache`
+  - `plate_havoc:game.start`
+  - `plate_havoc:on.action`
+  - `plate_havoc:game.loop`
+- Data format:
+  - `id` | String.
+  - `function` | String. Function to run when active.
+  - `meta` | Compound. Contains data used for visuals inside of the Extensions Manager. Optional.
+    - `name` | String. Replaced by `id` if omitted.
+    - `version` | String. What version the extension is on.
+    - `authors` | String. Credits.
+    - `links` | List of URLs.
+      - `text` | String.
+      - `url` | String that points to an URL.
+    - `dependencies` | List. Contains strings of IDs.
+    - `license` | String. What license the extension is under.
+    - `description` | String. Overall text about extension.
